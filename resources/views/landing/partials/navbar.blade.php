@@ -1,82 +1,202 @@
-<!-- Header / Navbar Start -->
+<!-- HEADER / NAVBAR START -->
 <header class="bg-gray-dark sticky top-0 z-50">
-    <div class="container mx-auto flex justify-between items-center py-4 px-4">
-        <!-- Left section: Logo & Brand -->
+    <div class="container mx-auto relative flex justify-between items-center py-4 px-4">
+
+        <!-- LOGO -->
         <a href="{{ url('/') }}" class="flex items-center space-x-3">
             <img src="{{ asset('temlanding/assets/images/pppp.png') }}" alt="Logo" class="h-10 w-10 object-contain">
+
             <div class="flex items-center">
-                <span class="text-base sm:text-lg font-extrabold tracking-wide text-white">MANDIRI</span>
-                <span class="text-base sm:text-lg font-extrabold tracking-wide text-white">PARKING</span>
+                <span class="text-base sm:text-lg font-extrabold tracking-wide text-white">
+                    MANDIRI
+                </span>
+                <span class="text-base sm:text-lg font-extrabold tracking-wide text-blue-500">
+                    PARKING
+                </span>
             </div>
         </a>
-        
-            <!-- Hamburger menu (for mobile) -->
-            <div class="flex lg:hidden">
-                <button id="hamburger" class="text-white focus:outline-none">
-                    <svg class="w-6 h-6" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
-                            d="M4 6h16M4 12h16m-7 6h7"></path>
-                    </svg>
-                </button>
-            </div>
 
-            <!-- Center section: Menu -->
-            <nav class="hidden lg:flex md:flex-grow justify-center">
-              <ul class="flex justify-center space-x-4 text-white">
-                  <li><a href="{{ url('/') }}" class="hover:text-secondary font-semibold">Home</a></li>
+        <!-- HAMBURGER MOBILE -->
+        <button id="hamburger" type="button" aria-label="Buka menu" aria-expanded="false"
+            class="flex items-center justify-center text-white cursor-pointer lg:hidden">
 
-                  
+            <svg id="menu-icon" class="w-8 h-8" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16m-7 6h7" />
+            </svg>
 
-                  <!-- Women Dropdown -->
-                  <li class="relative group" x-data="{ open: false }">
-                      
-                     
-                  </li>
+            <svg id="close-icon" class="hidden w-8 h-8" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12" />
+            </svg>
+        </button>
+        <!-- MENU NAVBAR -->
+        <nav id="mobile-menu"
+            class="hidden absolute top-full left-0 w-full
+    bg-gray-dark shadow-xl px-6 py-5
+    lg:static lg:flex lg:w-auto lg:bg-transparent
+    lg:shadow-none lg:p-0">
 
-                  <li><a href="{{ route('landing.areas') }}" class="hover:text-secondary font-semibold">Area Parkir</a></li>
-                <li><a href="{{ route('landing.tariffs') }}" class="hover:text-secondary font-semibold">Tarif</a></li>
-                <li><a href="{{ route('landing.cek_tiket') }}" class="hover:text-secondary font-semibold">Cek Tiket</a></li>
-                <li><a href="#contact-us" class="hover:text-primary">Kontak</a></li>
-              </ul>
-            </nav>
+            <ul class="flex flex-col lg:flex-row
+        items-start lg:items-center gap-5 text-white">
+
+                <li>
+                    <a href="{{ url('/') }}" class="hover:text-blue-400 font-semibold">
+                        Home
+                    </a>
+                </li>
+
+                <li>
+                    <a href="{{ route('landing.areas') }}" class="hover:text-blue-400 font-semibold">
+                        Area Parkir
+                    </a>
+                </li>
+
+                <li>
+                    <a href="{{ route('landing.tariffs') }}" class="hover:text-blue-400 font-semibold">
+                        Tarif
+                    </a>
+                </li>
+
+                <li>
+                    <a href="{{ route('landing.cek_tiket') }}" class="hover:text-blue-400 font-semibold">
+                        Cek Tiket
+                    </a>
+                </li>
+
+                <li>
+                    <a href="{{ url('/#contact-us') }}" class="hover:text-blue-400 font-semibold">
+                        Kontak
+                    </a>
+                </li>
+
+                <!-- LOGIN / DASHBOARD KHUSUS MOBILE -->
+                <li class="w-full border-t border-gray-600 pt-4 lg:hidden">
+
+                    @auth
+
+                        @if (Auth::user()->role == 'admin')
+                            <a href="{{ route('admin.dashboard') }}"
+                                class="block bg-blue-600 text-white text-center rounded-full px-5 py-3 font-semibold">
+                                Dashboard Admin
+                            </a>
+                        @elseif(Auth::user()->role == 'owner')
+                            <a href="{{ route('owner.dashboard') }}"
+                                class="block bg-emerald-600 text-white text-center rounded-full px-5 py-3 font-semibold">
+                                Dashboard Owner
+                            </a>
+                        @else
+                            <a href="{{ route('petugas.dashboard') }}"
+                                class="block bg-amber-600 text-white text-center rounded-full px-5 py-3 font-semibold">
+                                Dashboard Petugas
+                            </a>
+                        @endif
+                    @else
+                        <a href="{{ route('login') }}"
+                            class="block bg-red-500 hover:bg-red-600 text-white text-center rounded-full px-5 py-3 font-semibold">
+                            Login
+                        </a>
+
+                    @endauth
+
+                </li>
+
+            </ul>
+        </nav>
+
+
+        <!-- TOMBOL LOGIN / DASHBOARD -->
+        <div class="hidden sm:flex items-center">
 
             @auth
-            @if(Auth::user()->role == 'admin')
-                <!-- Tombol Dashboard Admin -->
-                <a href="{{ route('admin.dashboard') }}" class="inline-flex items-center px-6 py-2.5 bg-gradient-to-r from-blue-600 to-indigo-600 text-white font-medium text-sm rounded-full shadow-md hover:from-blue-700 hover:to-indigo-700 hover:shadow-lg transition-all duration-300 transform hover:-translate-y-0.5">
-                    <svg class="w-4 h-4 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
-                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2H6a2 2 0 01-2-2V6zM14 6a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2h-2a2 2 0 01-2-2V6zM4 16a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2H6a2 2 0 01-2-2v-2zM14 16a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2h-2a2 2 0 01-2-2v-2z"></path>
-                    </svg>
-                    Dashboard Admin
-                </a>
-            @elseif(Auth::user()->role == 'owner')
-                <!-- Tombol Dashboard Owner -->
-                <a href="{{ route('owner.dashboard') }}" class="inline-flex items-center px-6 py-2.5 bg-gradient-to-r from-emerald-600 to-teal-600 text-white font-medium text-sm rounded-full shadow-md hover:from-emerald-700 hover:to-teal-700 hover:shadow-lg transition-all duration-300 transform hover:-translate-y-0.5">
-                    <svg class="w-4 h-4 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
-                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 19v-6a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2a2 2 0 002-2zm0 0V9a2 2 0 012-2h2a2 2 0 012 2v10m-6 0a2 2 0 002 2h2a2 2 0 002-2m0 0V5a2 2 0 012-2h2a2 2 0 012 2v14a2 2 0 01-2 2h-2a2 2 0 01-2-2z"></path>
-                    </svg>
-                    Dashboard Owner
-                </a>
-            @else
-                <!-- Tombol Dashboard Petugas -->
-                <a href="{{ route('petugas.dashboard') }}" class="inline-flex items-center px-6 py-2.5 bg-gradient-to-r from-amber-600 to-orange-600 text-white font-medium text-sm rounded-full shadow-md hover:from-amber-700 hover:to-orange-700 hover:shadow-lg transition-all duration-300 transform hover:-translate-y-0.5">
-                    <svg class="w-4 h-4 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
-                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 4.354a4 4 0 110 5.292M15 21H3v-1a6 6 0 0112 0v1zm0 0h6v-1a6 6 0 00-9-5.197M13 7a4 4 0 11-8 0 4 4 0 018 0z"></path>
-                    </svg>
-                    Dashboard Petugas
-                </a>
-            @endif
-        @else
-            <!-- Tombol Login Petugas Standar -->
-            <a href="{{ route('login') }}" class="inline-flex items-center px-6 py-2.5 bg-red-500 text-white font-medium text-sm rounded-full shadow-md hover:bg-red-600 hover:shadow-lg transition-all duration-300 transform hover:-translate-y-0.5">
-                <svg class="w-4 h-4 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
-                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M11 16l-4-4m0 0l4-4m-4 4h14m-5 4v1a3 3 0 01-3 3H6a3 3 0 01-3-3V7a3 3 0 013-3h7a3 3 0 013 3v1"></path>
-                </svg>
-                Login
-            </a>
-        @endauth
-        </div>
-    </header>
 
-    
-    <!-- Navbar End -->
+                @if (Auth::user()->role == 'admin')
+                    <a href="{{ route('admin.dashboard') }}"
+                        class="inline-flex items-center px-5 py-2.5
+                        bg-gradient-to-r from-blue-600 to-indigo-600
+                        text-white font-medium text-sm rounded-full
+                        shadow-md hover:from-blue-700 hover:to-indigo-700
+                        transition duration-300">
+                        Dashboard Admin
+                    </a>
+                @elseif(Auth::user()->role == 'owner')
+                    <a href="{{ route('owner.dashboard') }}"
+                        class="inline-flex items-center px-5 py-2.5
+                        bg-gradient-to-r from-emerald-600 to-teal-600
+                        text-white font-medium text-sm rounded-full
+                        shadow-md hover:from-emerald-700 hover:to-teal-700
+                        transition duration-300">
+                        Dashboard Owner
+                    </a>
+                @else
+                    <a href="{{ route('petugas.dashboard') }}"
+                        class="inline-flex items-center px-5 py-2.5
+                        bg-gradient-to-r from-amber-600 to-orange-600
+                        text-white font-medium text-sm rounded-full
+                        shadow-md hover:from-amber-700 hover:to-orange-700
+                        transition duration-300">
+                        Dashboard Petugas
+                    </a>
+                @endif
+            @else
+                <a href="{{ route('login') }}"
+                    class="inline-flex items-center px-6 py-2.5
+                    bg-red-500 text-white font-medium text-sm
+                    rounded-full shadow-md hover:bg-red-600
+                    transition duration-300">
+                    Login
+                </a>
+
+            @endauth
+
+        </div>
+
+    </div>
+</header>
+<!-- HEADER / NAVBAR END -->
+
+
+<!-- JAVASCRIPT HAMBURGER -->
+<script>
+    document.addEventListener('DOMContentLoaded', function() {
+
+        const hamburger = document.getElementById('hamburger');
+        const mobileMenu = document.getElementById('mobile-menu');
+        const menuIcon = document.getElementById('menu-icon');
+        const closeIcon = document.getElementById('close-icon');
+
+        if (!hamburger || !mobileMenu) return;
+
+        hamburger.addEventListener('click', function() {
+
+            const isOpen = !mobileMenu.classList.contains('hidden');
+
+            mobileMenu.classList.toggle('hidden');
+
+            menuIcon.classList.toggle('hidden');
+            closeIcon.classList.toggle('hidden');
+
+            hamburger.setAttribute('aria-expanded', !isOpen);
+
+            hamburger.setAttribute(
+                'aria-label',
+                isOpen ? 'Buka menu' : 'Tutup menu'
+            );
+
+        });
+
+        // Tutup menu setelah link diklik
+        mobileMenu.querySelectorAll('a').forEach(function(link) {
+
+            link.addEventListener('click', function() {
+
+                mobileMenu.classList.add('hidden');
+                menuIcon.classList.remove('hidden');
+                closeIcon.classList.add('hidden');
+
+                hamburger.setAttribute('aria-expanded', 'false');
+
+            });
+
+        });
+
+    });
+</script>
